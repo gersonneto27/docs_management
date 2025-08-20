@@ -1,0 +1,16 @@
+FROM node:18-alpine
+
+# Instalar dependências do sistema
+RUN apk add --no-cache libc6-compat
+
+# Set work directory
+WORKDIR /app
+
+# Instalar pnpm globalmente
+RUN npm install -g pnpm
+
+# Expose port
+EXPOSE 3000
+
+# Command para desenvolvimento com instalação automática
+CMD ["sh", "-c", "pnpm install && pnpm dev"]
